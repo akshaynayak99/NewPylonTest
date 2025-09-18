@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Embedly — Beautiful UI you can drop into any product</title>
+  <meta name="description" content="Beautiful, secure, and customizable embeddable components you can drop into any product in minutes." />
+  <meta property="og:title" content="Embedly — Beautiful UI you can drop into any product" />
+  <meta property="og:description" content="Beautiful, secure, and customizable embeddable components you can drop into any product in minutes." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #0f152b;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9aa3b2;
+      --brand: #38bdf8; /* sky-400 */
+      --brand-2: #22d3ee; /* cyan-400 */
+      --accent: #a78bfa; /* violet-400 */
+      --success: #34d399; /* emerald-400 */
+      --warning: #fbbf24; /* amber-400 */
+      --danger: #fb7185; /* rose-400 */
+      --ring: rgba(56,189,248,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 500px at 70% -50%, rgba(56,189,248,.18), transparent),
+                  radial-gradient(900px 400px at -10% -40%, rgba(167,139,250,.15), transparent),
+                  var(--bg);
+      letter-spacing: 0.2px;
+    }
+    a { color: var(--text); text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(56,189,248,.22), rgba(56,189,248,.08));
+      color: white; font-weight: 600; backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(56,189,248,.25), inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(56,189,248,.35); }
+    .btn.secondary { background: rgba(255,255,255,.04); color: var(--text); }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,.06);
+      background: rgba(10,14,28,.75); backdrop-filter: saturate(120%) blur(10px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: .2px; }
+    .logo svg { filter: drop-shadow(0 6px 18px rgba(56,189,248,.55)); }
+    .nav-links { display: none; gap: 1.2rem; align-items: center; }
+    .nav-cta { display: none; gap: .8rem; }
+
+    /* Hero */
+    .hero { padding: 96px 0 40px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    h1 { font-size: clamp(2.2rem, 3.4vw, 3.6rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(1rem, 1.2vw, 1.15rem); color: var(--muted); max-width: 56ch; }
+    .hero-cta { display: flex; gap: .8rem; margin-top: 22px; }
+
+    .code-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; position: relative;
+    }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(15,23,42,.7); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .code-dots { display: inline-flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; }
+    .dot.red { background: #fb7185; } .dot.yellow { background: #fbbf24; } .dot.green { background: #34d399; }
+    pre { margin: 0; padding: 16px; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; color: #e2e8f0; }
+    code .k { color: #93c5fd; } /* keyword */
+    code .s { color: #a7f3d0; } /* string */
+    code .f { color: #fca5a5; } /* function */
+
+    /* Trust bar */
+    .trust { padding: 28px 0 16px; opacity: .95; }
+    .logo-row { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; align-items: center; }
+    .logo-cell { background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.08); padding: 16px; border-radius: 12px; display:flex; align-items:center; justify-content:center; height: 64px; }
+
+    /* Features */
+    .section { padding: 70px 0; }
+    .section h2 { font-size: clamp(1.6rem, 2.2vw, 2.2rem); margin: 0 0 10px; }
+    .section .sub { color: var(--muted); margin-bottom: 24px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .eyebrow { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--brand-2); font-weight: 700; }
+    .card h3 { margin: 6px 0 8px; font-size: 1.12rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .badge { position: absolute; top: 12px; right: 12px; border-radius: 999px; padding: 6px 10px; font-size: .75rem; background: rgba(56,189,248,.15); color: #e0f2fe; border: 1px solid rgba(56,189,248,.35); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .tile { grid-column: span 4; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; height: 180px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .tile.big { grid-column: span 8; height: 240px; }
+    .tile::after { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 120px at 80% -20%, rgba(56,189,248,.2), transparent), radial-gradient(280px 120px at -10% 110%, rgba(167,139,250,.16), transparent); }
+    .tile .label { position: absolute; bottom: 12px; left: 12px; padding: 6px 10px; border-radius: 10px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); font-size: .82rem; }
+
+    /* Pricing */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .price-card { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); position: relative; }
+    .price { font-size: 2rem; font-weight: 800; margin: 10px 0; }
+    .ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ul li { display: flex; align-items: center; gap: 8px; }
+    .check { width: 18px; height: 18px; border-radius: 4px; background: rgba(52,211,153,.2); border: 1px solid rgba(52,211,153,.6); display: inline-flex; align-items:center; justify-content:center; }
+
+    /* FAQ */
+    details { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); }
+
+    /* CTA */
+    .cta {
+      border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 24px; background: linear-gradient(180deg, rgba(56,189,248,.12), rgba(255,255,255,.03)); display:flex; flex-direction: column; align-items: center; text-align:center; gap: 10px; box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 28px 0 40px; color: var(--muted); }
+
+    /* Responsive */
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: flex; }
+    }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .gallery .tile { grid-column: span 6; }
+      .gallery .tile.big { grid-column: span 12; }
+      .features, .pricing { grid-template-columns: 1fr; }
+      .logo-row { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+  <!-- Pylon Chat Widget CSP (optional but recommended) -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://*.usepylon.com wss://*.pusher.com; script-src 'self' https://widget.usepylon.com; font-src 'self' https://*.usepylon.com; style-src 'self' https://*.usepylon.com; img-src 'self' https://*.usepylon.com https://pylon-avatars.s3.us-west-1.amazonaws.com https://d3vl36l12sfx26.cloudfront.net;">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo" aria-label="Embedly home">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8" />
+              <stop offset="1" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="9" fill="url(#g)" opacity=".95"/>
+          <path d="M13 20h14M20 13v14" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <span>Embedly</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#gallery">Components</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#docs">Docs</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn secondary" id="themeToggle" aria-label="Toggle theme">Toggle theme</button>
+        <a class="btn" href="#get-started">Get started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Drop-in components for modern apps</div>
+        <h1>Beautiful UI you can <em>embed</em> in minutes.</h1>
+        <p class="lead">Ship production‑ready components—Auth, Billing, Chat, Forms, and more—fully themeable, secure, and accessible. Copy one line, configure, and focus on your core product.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#get-started">Start free</a>
+          <a class="btn secondary" href="#demo">View demo</a>
+        </div>
+        <div class="sub" style="margin-top:12px; color:var(--muted)">No credit card • Paste a script tag • Works with React, Vue, Next.js, Rails</div>
+      </div>
+      <div class="code-card" aria-label="Code example">
+        <div class="code-header">
+          <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <button id="copyBtn" class="btn secondary" style="padding:.4rem .8rem; font-weight:700">Copy</button>
+        </div>
+        <pre id="code"><code>
+<span class="k">&lt;script</span> src<span class="k">=</span><span class="s">"https://cdn.embedly.dev/v1.js"</span> <span class="k">defer</span><span class="k">&gt;&lt;/script&gt;</span>
+
+<span class="k">&lt;div</span> id<span class="k">=</span><span class="s">"billing-portal"</span> data-theme<span class="k">=</span><span class="s">"dark"</span> data-plan<span class="k">=</span><span class="s">"pro"</span><span class="k">&gt;&lt;/div&gt;</span>
+
+<span class="k">&lt;script&gt;</span>
+  Embedly.<span class="f">mount</span>(<span class="s">"#billing-portal"</span>, {
+    apiKey: <span class="s">"env.EMBEDLY_KEY"</span>,
+    customerId: <span class="s">"cus_123"</span>,
+    onUpgrade: (plan) =&gt; console.log(<span class="s">`Upgraded to ${plan}`</span>)
+  });
+<span class="k">&lt;/script&gt;</span>
+        </code></pre>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRUST BAR -->
+  <section class="trust container" aria-label="Trusted by">
+    <div class="sub" style="text-align:center; margin-bottom:10px;">Trusted by product teams at</div>
+    <div class="logo-row">
+      <div class="logo-cell" aria-label="Acme"><span>Acme</span></div>
+      <div class="logo-cell" aria-label="Globex"><span>Globex</span></div>
+      <div class="logo-cell" aria-label="Umbrella"><span>Umbrella</span></div>
+      <div class="logo-cell" aria-label="Wayne"><span>Wayne</span></div>
+      <div class="logo-cell" aria-label="Stark"><span>Stark</span></div>
+      <div class="logo-cell" aria-label="Initech"><span>Initech</span></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section container">
+    <h2>Everything you need to embed with confidence</h2>
+    <p class="sub">Secure, themeable, and battle‑tested components that slot into any frontend.</p>
+    <div class="features">
+      <div class="card">
+        <span class="badge">New</span>
+        <div class="eyebrow">Authentication</div>
+        <h3>OAuth, SSO, and magic links</h3>
+        <p>Drop‑in auth with enterprise‑grade security, OTP, social logins, SAML, and SCIM provisioning.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Payments</div>
+        <h3>Billing portal &amp; invoices</h3>
+        <p>Handle trials, proration, coupons, and past‑due flows with webhooks that just work.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Comms</div>
+        <h3>Chat, threads, &amp; notifications</h3>
+        <p>Real‑time messaging with presence, reactions, and inbox routing out of the box.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Forms</div>
+        <h3>Schema‑driven forms</h3>
+        <p>Build once with JSON Schema. Validate, autosave, and integrate with your backend in minutes.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Analytics</div>
+        <h3>Usage &amp; events</h3>
+        <p>Privacy‑first analytics, segment users, and export to your warehouse with no SDK bloat.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">AI</div>
+        <h3>Embeddable copilots</h3>
+        <p>Secure RAG, throttling, and observability built‑in. Bring your own model or use ours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT GALLERY -->
+  <section id="gallery" class="section container">
+    <h2>Plug‑and‑play UI blocks</h2>
+    <p class="sub">Pick a component, paste a script, and you’re live.</p>
+    <div class="gallery">
+      <div class="tile big"><span class="label">Billing Portal</span></div>
+      <div class="tile"><span class="label">User Profile</span></div>
+      <div class="tile"><span class="label">Team Settings</span></div>
+      <div class="tile"><span class="label">Chat Widget</span></div>
+      <div class="tile"><span class="label">AI Copilot</span></div>
+      <div class="tile"><span class="label">Form Builder</span></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section container">
+    <h2>Simple, scalable pricing</h2>
+    <p class="sub">Start free. Only pay when you scale.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="eyebrow">Hobby</div>
+        <div class="price">$0<span style="font-size:.9rem; font-weight:600">/mo</span></div>
+        <ul class="ul">
+          <li><span class="check">✓</span> Unlimited dev projects</li>
+          <li><span class="check">✓</span> Community support</li>
+          <li><span class="check">✓</span> Basic theming</li>
+        </ul>
+        <div style="margin-top:14px"><a class="btn secondary" href="#get-started">Get started</a></div>
+      </div>
+      <div class="price-card" style="outline: 2px solid rgba(56,189,248,.35)">
+        <div class="eyebrow">Pro</div>
+        <div class="price">$49<span style="font-size:.9rem; font-weight:600">/mo</span></div>
+        <ul class="ul">
+          <li><span class="check">✓</span> All Hobby features</li>
+          <li><span class="check">✓</span> Production SLA</li>
+          <li><span class="check">✓</span> Webhooks & SDK</li>
+          <li><span class="check">✓</span> Advanced themes</li>
+        </ul>
+        <div style="margin-top:14px"><a class="btn" href="#get-started">Upgrade</a></div>
+      </div>
+      <div class="price-card">
+        <div class="eyebrow">Enterprise</div>
+        <div class="price">Custom</div>
+        <ul class="ul">
+          <li><span class="check">✓</span> SSO/SAML & SCIM</li>
+          <li><span class="check">✓</span> Dedicated support</li>
+          <li><span class="check">✓</span> On‑prem options</li>
+          <li><span class="check">✓</span> Volume discounts</li>
+        </ul>
+        <div style="margin-top:14px"><a class="btn secondary" href="#contact">Contact sales</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCS PREVIEW -->
+  <section id="docs" class="section container">
+    <h2>Developer‑first by design</h2>
+    <p class="sub">Type‑safe SDKs, copy‑paste snippets, and zero‑config defaults.</p>
+    <div class="code-card">
+      <div class="code-header">
+        <div style="display:flex; gap:8px; align-items:center">
+          <strong>React example</strong>
+        </div>
+        <small style="color:var(--muted)">tsx</small>
+      </div>
+      <pre><code>
+<span class="k">import</span> { BillingPortal } <span class="k">from</span> <span class="s">"@embedly/react"</span>
+
+<span class="k">export default function</span> <span class="f">Page</span>() {
+  <span class="k">return</span> (
+    <span class="k">&lt;</span>BillingPortal
+      apiKey<span class="k">=</span><span class="s">{process.env.EMBEDLY_KEY}</span>
+      customerId<span class="k">=</span><span class="s">"cus_123"</span>
+      theme<span class="k">=</span><span class="s">"dark"</span>
+      onUpgrade<span class="k">=</span>{plan <span class="k">=&gt;</span> console.log(<span class="s">`Upgraded to ${plan}`</span>)}
+    <span class="k">/&gt;</span>
+  )
+}
+      </code></pre>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container">
+    <h2>Frequently asked questions</h2>
+    <div class="container" style="display:grid; gap:12px; max-width:900px;">
+      <details>
+        <summary>How do I theme components to match my brand?</summary>
+        <p>Use CSS variables or pass a <code>theme</code> object to the SDK. We also generate a design token file you can import into Figma.</p>
+      </details>
+      <details>
+        <summary>Is data secure and compliant?</summary>
+        <p>All components communicate over TLS with signed tokens. We offer SOC 2 Type II reports and HIPAA/BAA addendums on Enterprise.</p>
+      </details>
+      <details>
+        <summary>Can I self‑host?</summary>
+        <p>Yes. Our on‑prem runtime ships as containers with Terraform modules and Helm charts.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="get-started" class="section container">
+    <div class="cta">
+      <h2 style="margin:0">Paste a snippet. Ship today.</h2>
+      <p class="sub">Join thousands of developers embedding production‑ready UI in minutes.</p>
+      <div style="display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center">
+        <a class="btn" href="#">Start free</a>
+        <a class="btn secondary" href="#contact">Talk to sales</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Embedly, Inc.</div>
+      <div style="display:flex; gap:14px">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Security</a>
+        <a href="#">Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy button
+    const btn = document.getElementById('copyBtn');
+    const code = document.getElementById('code');
+    btn?.addEventListener('click', async () => {
+      try {
+        const text = code.innerText.replace(/\u00A0/g, ' ');
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy'), 1200);
+      } catch (e) { btn.textContent = 'Copy failed'; }
+    });
+
+    // Theme toggle (light/dark)
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const light = {
+      '--bg': '#f8fafc', '--bg-soft': '#f1f5f9', '--card': '#ffffff', '--text': '#0f172a', '--muted': '#334155',
+      '--brand': '#0284c7', '--brand-2': '#06b6d4', '--accent': '#7c3aed', '--ring': 'rgba(2,132,199,.25)'
+    };
+    const dark = {
+      '--bg': '#0b1020', '--bg-soft': '#0f152b', '--card': '#0f172a', '--text': '#e5e7eb', '--muted': '#9aa3b2',
+      '--brand': '#38bdf8', '--brand-2': '#22d3ee', '--accent': '#a78bfa', '--ring': 'rgba(56,189,248,.35)'
+    };
+    function setTheme(vars) { for (const k in vars) root.style.setProperty(k, vars[k]); }
+    let mode = 'dark';
+    toggle?.addEventListener('click', () => {
+      mode = mode === 'dark' ? 'light' : 'dark';
+      setTheme(mode === 'dark' ? dark : light);
+      document.body.style.background = mode === 'dark'
+        ? 'radial-gradient(1200px 500px at 70% -50%, rgba(56,189,248,.18), transparent), radial-gradient(900px 400px at -10% -40%, rgba(167,139,250,.15), transparent), var(--bg)'
+        : 'radial-gradient(1400px 500px at 70% -60%, rgba(2,132,199,.08), transparent), radial-gradient(700px 300px at -10% -40%, rgba(124,58,237,.06), transparent), var(--bg)';
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <!-- Pylon Chat Widget Config -->
+  <script>
+    // Minimal configuration: only App ID is required for basic activation.
+    // You can add email, name, avatar_url, etc., once you have user context.
+    window.pylon = {
+      chat_settings: {
+        app_id: "b7809d5c-c38f-4a9e-a3ef-db112390a6e3"
+        // email: "USER_EMAIL",
+        // name: "USER_FULL_NAME",
+        // avatar_url: "USER_PROFILE_IMAGE_URL",
+        // email_hash: "USER_EMAIL_HASH", // if using identity verification
+        // account_id: "ACCOUNT_UUID",
+        // account_external_id: "EXTERNAL_ACCOUNT_ID",
+      },
+    };
+  </script>
+
+  <!-- Pylon Chat Widget Loader: place just before   <!-- Pylon Demo Controls (you can remove this block) -->
+  <div id="pylon-controls" style="position:fixed; right:18px; bottom:98px; display:flex; flex-direction:column; gap:8px; z-index:60">
+    <button class="btn" id="openChat">Open chat</button>
+    <button class="btn secondary" id="prefillMessage">Prefill error message</button>
+    <button class="btn secondary" id="showForm">Show ticket form</button>
+    <button class="btn secondary" id="showKB">Open KB article</button>
+    <div style="background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.1); color:var(--text); padding:8px 10px; border-radius:12px; font-size:.9rem">
+      Unread: <span id="unreadCount">0</span>
+    </div>
+  </div>
+
+  <script>
+    // ---- Programmatic Chat Interactions ----
+    // 1) Open/close & bubble control
+    document.getElementById('openChat')?.addEventListener('click', () => {
+      window.Pylon && window.Pylon('show'); // opens the widget
+    });
+
+    // 2) Prefill a new message (HTML allowed for <a>, <b>, <p>, <i>)
+    document.getElementById('prefillMessage')?.addEventListener('click', () => {
+      const msg = "I'm experiencing an issue with <a href='https://app.example.com/orders/123'>Order #123</a> failing to sync.";
+      window.Pylon && window.Pylon('showNewMessage', msg, { isHtml: true });
+      window.Pylon && window.Pylon('show');
+    });
+
+    // 3) Jump directly to a ticket form (replace 'support_request' with your ticket form slug)
+    document.getElementById('showForm')?.addEventListener('click', () => {
+      window.Pylon && window.Pylon('showTicketForm', 'support_request');
+      window.Pylon && window.Pylon('show');
+    });
+
+    // 4) Open a specific Knowledge Base article by ID
+    document.getElementById('showKB')?.addEventListener('click', () => {
+      // Replace with your article ID from the public KB URL
+      window.Pylon && window.Pylon('showKnowledgeBaseArticle', '123456789');
+      window.Pylon && window.Pylon('show');
+    });
+
+    // 5) React to unread count changes
+    window.Pylon && window.Pylon('onChangeUnreadMessagesCount', function(count){
+      const el = document.getElementById('unreadCount');
+      if (el) el.textContent = String(count || 0);
+    });
+
+    // 6) Optional: set default values for new issues & ticket forms
+    //    Make sure these slugs exist in Pylon (Settings → Custom Fields / Ticket Forms)
+    window.Pylon && window.Pylon('setNewIssueCustomFields', {
+      user_id: 'abc123',
+      plan_tier: 'pro',
+    });
+    window.Pylon && window.Pylon('setTicketFormFields', {
+      subject: 'I need help with…',
+    });
+  </script>
+
+  <!-- Pylon Chat Widget Config -->
+  <script>
+    // Enrich chat identity when you have user context (recommended)
+    // For production, consider Identity Verification (email_hash)
+    window.pylon = window.pylon || {};
+    window.pylon.chat_settings = Object.assign({}, window.pylon.chat_settings, {
+      app_id: "b7809d5c-c38f-4a9e-a3ef-db112390a6e3",
+      // email: "USER_EMAIL",
+      // name: "USER_FULL_NAME",
+      // avatar_url: "USER_PROFILE_IMAGE_URL",
+      // email_hash: "HMAC_SHA256_HEX_OF_EMAIL", // enable via Pylon → Identity Verification
+      // account_id: "ACCOUNT_UUID",
+      // account_external_id: "EXTERNAL_ACCOUNT_ID",
+    });
+  </script>
+
+  <!-- Pylon Chat Widget Loader: keep just before </body> -->
+  <script>
+    (function(){var e=window;var t=document;var n=function(){n.e(arguments)};n.q=[];n.e=function(e){n.q.push(e)};e.Pylon=n;var r=function(){var e=t.createElement("script");e.setAttribute("type","text/javascript");e.setAttribute("async","true");e.setAttribute("src","https://widget.usepylon.com/widget/b7809d5c-c38f-4a9e-a3ef-db112390a6e3");var n=t.getElementsByTagName("script")[0];n.parentNode.insertBefore(e,n)};if(t.readyState==="complete"){r()}else if(e.addEventListener){e.addEventListener("load",r,false)}})();
+  </script>
+</body> -->
+  <script>
+    (function(){var e=window;var t=document;var n=function(){n.e(arguments)};n.q=[];n.e=function(e){n.q.push(e)};e.Pylon=n;var r=function(){var e=t.createElement("script");e.setAttribute("type","text/javascript");e.setAttribute("async","true");e.setAttribute("src","https://widget.usepylon.com/widget/b7809d5c-c38f-4a9e-a3ef-db112390a6e3");var n=t.getElementsByTagName("script")[0];n.parentNode.insertBefore(e,n)};if(t.readyState==="complete"){r()}else if(e.addEventListener){e.addEventListener("load",r,false)}})();
+  </script>
+</body>
+</html>
